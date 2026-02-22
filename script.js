@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Cambiamos el botón
         button.textContent = "¡Gracias por presionarme!";
-        button.style.backgroundColor = "#f97316";
+        button.style.backgroundColor = "#5254c4";
 
         // Después de 3 segundos vuelve al estado inicial
         setTimeout(() => {

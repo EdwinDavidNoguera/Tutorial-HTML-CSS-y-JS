@@ -113,7 +113,7 @@ main section {
     display: block;/*Se muestra por defecto al cargar la página*/
 }
 .sidebar .nav-link.active {
-    background-color: #00000026;
+    background-color: #04062e;
     color: #ffffff;
 }
 
