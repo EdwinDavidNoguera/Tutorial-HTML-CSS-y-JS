@@ -1,0 +1,93 @@
+<article id="js">
+
+    <div class="js-dispocision">
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="js-contenido">
+
+            <h1>¿Qué es JavaScript?</h1>
+
+            <p>
+                JavaScript es el lenguaje que añade interactividad a las páginas web.
+                Si HTML es la estructura y CSS es el diseño, JavaScript es el cerebro que
+                hace que todo cobre vida.
+            </p>
+
+            <h3>¿Qué puede hacer JavaScript?</h3>
+
+            <ul class="js-caracteristicas">
+                <li>
+                    <span class="js-li">touch_app</span>
+                    Detectar clics y eventos del usuario
+                </li>
+                <li>
+                    <span class="js-li">animation</span>
+                    Crear animaciones dinámicas
+                </li>
+                <li>
+                    <span class="js-li">database</span>
+                    Manipular datos
+                </li>
+                <li>
+                    <span class="js-li">sync</span>
+                    Actualizar contenido sin recargar la página
+                </li>
+            </ul>
+
+            <h3>Ejemplo básico:</h3>
+
+            <pre><code>
+document.getElementById("btn")
+    .addEventListener("click", function() {
+        alert("Hola, soy JavaScript 🚀");
+    });
+            </code></pre>
+
+        </div>
+
+        <h3>Ejemplo de Interactividad</h3>
+        <br>
+        <!-- TARJETA INTERACTIVA -->
+        <div class="js-card">
+            <button id="btn" class="js-boton">
+                Haz clic aquí
+            </button>
+
+            <pre><code>
+// Agregamos un "escuchador" de eventos a todo el documento HTML.
+// Esto detecta cualquier clic que se haga en la página web (técnica conocida como Event Delegation).
+document.addEventListener("click", function (e) {
+
+    // Comprobamos si el elemento exacto al que se le hizo clic (e.target) 
+    // tiene la clase CSS "js-button". Si la tiene, ejecutamos el código interno.
+    if (e.target.classList.contains("js-boton")) {
+
+        // Guardamos el botón que fue clicado en una constante llamada 'button'
+        // para que sea más fácil de manipular en las siguientes líneas.
+        const button = e.target;
+
+        // Guardamos el estado original del botón en constantes.
+        // Nota: El texto "Haz clic aquí" está definido de manera fija (estática).
+        const textoOriginal = "Haz clic aquí";
+        const colorOriginal = ""; // Un string vacío limpia el estilo en línea, devolviéndolo al estilo de tu hoja CSS.
+
+        // Cambiamos visualmente el botón para darle retroalimentación al usuario.
+        button.textContent = "¡Gracias por presionarme!"; // Cambia el texto
+        button.style.backgroundColor = "#f97316";         // Cambia el color de fondo a naranja
+
+        // Usamos setTimeout para crear una cuenta regresiva.
+        // Todo lo que está dentro de las llaves se ejecutará después del tiempo establecido.
+        setTimeout(() => {
+            // Restauramos el botón a su estado inicial usando las variables que guardamos arriba.
+            button.textContent = textoOriginal;
+            button.style.backgroundColor = colorOriginal;
+        }, 3000); // 3000 milisegundos equivalen a 3 segundos de espera.
+    }
+});
+            </code></pre>
+
+        </div>
+
+    </div>
+
+</article>
