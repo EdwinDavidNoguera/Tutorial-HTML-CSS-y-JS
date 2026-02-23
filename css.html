@@ -1,11 +1,13 @@
-<article id="css">
+<section id="css" class="css-seccion">
 
     <div class="css-disposicion">
 
         <!-- CONTENIDO PRINCIPAL -->
-        <div class="css-contenido">
+        <section class="css-contenido">
 
-            <h1>¿Qué es CSS?</h1>
+            <header>
+                <h1>¿Qué es CSS?</h1>
+            </header>
 
             <p>
                 CSS es el lenguaje de estilos para diseñar la apariencia de las páginas web.
@@ -17,9 +19,12 @@
                 <li>La ropa y accesorios que añaden atractivo visual.</li>
             </ul>
 
-            <h3>Ejemplo de código CSS:</h3>
-            <br>
-            <pre><code>
+            <section class="css-ejemplo-codigo">
+                <header>
+                    <h3>Ejemplo de código CSS:</h3>
+                </header>
+
+                <pre><code>
 body {
     background-color: #f0f0f0;
     font-family: Arial, sans-serif;
@@ -31,25 +36,31 @@ h1 {
     text-align: center;
 }
 
-#card { /* ID selector para una tarjeta de contenido */
+#card {
     background-color: white;
     padding: 20px;
     border-radius: 10px;
 }
-.contenedor-principal{ /* Clase para el contenedor principal */
+
+.contenedor-principal {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
-            </code></pre>
+                </code></pre>
+            </section>
 
-        </div>
+        </section>
 
-        <h3>Ejemplo de estilos CSS aplicados a HTML</h3>
+        <!-- EJEMPLO APLICADO EN HTML -->
+        <section class="css-ejemplo-html">
 
-        <!-- TARJETA DE EJEMPLO CSS -->
-        <div class="css-tarjeta">
-            <pre><code>
+            <header>
+                <h3>Ejemplo de estilos CSS aplicados a HTML</h3>
+            </header>
+
+            <div class="css-tarjeta">
+                <pre><code>
 &lt;!DOCTYPE html&gt;
 &lt;html lang="es"&gt;  
 &lt;head&gt;
@@ -64,20 +75,25 @@ h1 {
     &lt;button class="css-button"&gt;Botón con estilos CSS&lt;/button&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-            </code></pre>
+                </code></pre>
+            </div>
 
-        </div>
+        </section>
 
-        <h3>Ejemplo visual de estilos CSS:</h3>
+        <!-- EJEMPLO VISUAL -->
+        <section class="css-ejemplo-visual">
 
-        <!-- TARJETA DE EJEMPLO HTML -->
-        <div class="css-tarjeta">
+            <header>
+                <h3>Ejemplo visual de estilos CSS:</h3>
+            </header>
 
-            <button class="css-boton">
-                Botón con estilos CSS
-            </button>
+            <div class="css-tarjeta">
 
-            <pre><code>
+                <button class="css-boton">
+                    Botón con estilos CSS
+                </button>
+
+                <pre><code>
 .css-boton {
     background-color: teal;
     color: white;
@@ -94,8 +110,12 @@ h1 {
     background-color: #0f766e;
     transform: translateY(-3px);
 }
-</code></pre>
+                </code></pre>
 
-        </div>
+            </div>
 
-</article>
+        </section>
+
+    </div>
+
+</section>

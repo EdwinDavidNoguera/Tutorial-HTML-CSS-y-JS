@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/jpg" href="img/645d6052cc75416f8669f8b7c8ed7e9c-free.png"> <!--logo empresarial-->
   <!--Open Graph, para el formato conpartido en redes sociales-->
-  <meta property="og: title" content="tutoriales.com">
+  <meta property="og:title" content="tutoriales.com">
   <meta property="og:description" content="Nuestros tutoriales son los mejores">
   <!-- font de Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,15 +18,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
     rel="stylesheet">
-
 </head>
 
-
 <body>
-
-  <section>
+  <aside>
     <div class="sidebar">
-      <a href="index.html"><img class="imgLogo" src="img/645d6052cc75416f8669f8b7c8ed7e9c-free.png" alt=""></a>
+      <a href="index.html"><img class="imgLogo" src="img/645d6052cc75416f8669f8b7c8ed7e9c-free.png" alt="Logo de la empresa"></a>
       <hr>
       <br>
       <h2>Descubre sobre:</h2>
@@ -36,12 +33,11 @@
         <a class="nav-link" href="#" data-content="contenedor-css">¿Qué es CSS?</a>
         <a class="nav-link" href="#" data-content="contenedor-js">¿Qué es JavaScript?</a>
       </nav>
-
     </div>
-  </section>
+  </aside>
   <div class="main-contenedor">
     <main>
-      <section id="inicio">
+      <section id="inicio" class="seccion-principal">
         <!-- sección de inicio -->
         <h1>Aprende los fundamentos de HTML, CSS y JavaScript</h1>
         <br>
@@ -52,24 +48,24 @@
           manera práctica y sencilla!
         </p>
         <div style="display: flex; align-items: center; margin-top: 20px;
-          gap: 30px; justify-content: center; background-color: #808797; padding: 20px 10px;">
+          gap: 30px; justify-content: center; background-color: #808797; padding: 20px 10px; border-radius: 20px;">
 
           <!--imagenes sacada de la libreria de devicon, que es una libreria de iconos para tecnologias de desarrollo web, y las imagenes de igual y mas sacadas de google imagenes-->
 
           <a href="#" class="nav-link" data-content="contenedor-html">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="80">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="80" alt="Imagen HTML">
           </a>
           <img src="img/plus-100.png" alt="" style="width: 20px;">
 
           <a href="#" class="nav-link" data-content="contenedor-css">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="80">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="80" alt="Imagen CSS">
           </a>
           <img src="img/plus-100.png" alt="" style="width: 20px;">
           <a href="#" class="nav-link" data-content="contenedor-js">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="80">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="80" alt="Imagen JavaScript">
           </a>
           <img src="img/igual.png" alt="" style="width: 20px;">
-          <img src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/svgs/solid/laptop-code.svg" width="100">
+          <img src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/svgs/solid/laptop-code.svg" width="100" alt="Imagen app web">
         </div>
 
         <article style="margin-top: 20px;">
@@ -78,7 +74,6 @@
             que da una estructura necesaria para la web, Los huesos serían las etiquetas HTML, que definen qué elementos
             existirán en la página, como encabezados, párrafos, imágenes, listas, etc.
           </p>
-          <br>
           <p>
             El CSS es responsable de dar la estética a la página web, como colores, tamaños, posiciones, fuentes, y
             estilos visuales.
@@ -87,46 +82,30 @@
             La piel que cubre los huesos.
             La ropa y accesorios que usamos para añadir atractivo visual.
           </p>
-          <br>
-          <p>
-            El JavaScript agrega la capacidad de interactuar y responder a los usuarios, como si fueran los músculos y
-            el sistema nervioso del cuerpo humano. Los músculos permiten el movimiento, como los eventos que se activan
-            al hacer clic en un botón.
-          </p>
+            <p>
+              El JavaScript agrega la capacidad de interactuar y responder a los usuarios, como si fueran los músculos y
+              el sistema nervioso del cuerpo humano. Los músculos permiten el movimiento, como los eventos que se activan
+              al hacer clic en un botón.
         </article>
-        <br>
         <h2>Bienvenido a nuestro sitio de tutoriales</h2>
-        <br>
         <p>En este sitio encontrarás tutoriales sobre HTML, CSS y JavaScript para ayudarte a aprender y mejorar tus
           habilidades de desarrollo web.</p>
 
-        <!--Seciones que se cargaran dinamicamente con JavaScript-->
       </section>
-      <section id="contenedor-html" class="html-seccion">
-        <h2>HTML</h2>
-        <p>Contenido específico de HTML...</p>
+              <!--Seciones que se cargaran dinamicamente con JavaScript-->
+      <section id="contenedor-html" class="seccion-principal">
       </section>
-      <section id="contenedor-css" class="css-seccion">
-        <h2>CSS</h2>
-        <p>Contenido específico de CSS...</p>
+      <section id="contenedor-css" class="seccion-principal">
       </section>
-      <section id="contenedor-js" class="js-seccion">
-        <h2>JavaScript</h2>
-        <p>Contenido específico de JS...</p>
+      <section id="contenedor-js" class="seccion-principal">
       </section>
 
     </main>
 
     <footer style="margin-top: 20px;">
-
-      <!-- footer section -->
-      <section>
-        <p>
-          Copyright &copy; 2026 All Rights Reserved By
-          <a href="#">Desarrollo de software Empresarial</a>
-        </p>
-      </section>
-      <!-- and footer section -->
+      <p>Copyright &copy; 2026 All Rights Reserved By
+        <a href="#">Desarrollo de software Empresarial</a>
+      </p>
     </footer>
 
   </div>

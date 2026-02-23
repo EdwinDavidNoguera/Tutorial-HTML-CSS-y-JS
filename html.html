@@ -1,20 +1,22 @@
-<article id="html">
+<section class="html-seccion">
 
-    <div class="html-disposicion">
+  <div class="html-disposicion">
 
-        <!-- CONTENIDO PRINCIPAL -->
-        <div class="html-contenido">
+    <div class="html-contenido">
 
-            <h1>¿Qué es HTML?</h1>
+      <header>
+        <h1>¿Qué es HTML?</h1>
+      </header>
 
-            <p>
-                HTML es el lenguaje de marcado para estructurar contenido web.
-                Es como los huesos del cuerpo humano, que proporcionan la estructura básica de la página.
-            </p>
+      <p>
+        HTML es el lenguaje de marcado para estructurar contenido web.
+        Es como los huesos del cuerpo humano, que proporcionan la estructura básica de la página.
+      </p>
 
-            <h2>Estructura básica de un documento HTML</h2>
+      <section class="estructura-basica">
+        <h2>Estructura básica de un documento HTML</h2>
 
-            <pre><code>
+        <pre><code>
 &lt;!DOCTYPE html&gt;
 &lt;html lang="es"&gt;
   &lt;head&gt;
@@ -27,59 +29,65 @@
     &lt;p&gt;Este es un párrafo de ejemplo.&lt;/p&gt;
   &lt;/body&gt;
 &lt;/html&gt;
-            </code></pre>
+        </code></pre>
 
-            <p>El código anterior define la estructura básica de cualquier documento HTML:</p>
+        <h3>El código anterior define la estructura básica de cualquier documento HTML:</h3>
 
-            <ul>
-                <li><strong>&lt;html&gt;</strong>: Elemento raíz del documento.</li>
-                <li><strong>&lt;head&gt;</strong>: Contiene metadatos y enlaces a recursos.</li>
-                <li><strong>&lt;body&gt;</strong>: Contiene el contenido visible.</li>
-            </ul>
+        <ul>
+          <li><strong>&lt;html&gt;</strong>: Elemento raíz del documento.</li>
+          <li><strong>&lt;head&gt;</strong>: Contiene metadatos y enlaces a recursos.</li>
+          <li><strong>&lt;body&gt;</strong>: Contiene el contenido visible.</li>
+        </ul>
 
-            <p><strong>Dentro del &lt;body&gt; normalmente encontramos:</strong></p>
+        <h3>Dentro del &lt;body&gt; normalmente encontramos:</h3>
 
-            <ul>
-                <li><strong>&lt;main&gt;</strong>: Contenido principal.</li>
-                <li><strong>&lt;footer&gt;</strong>: Pie de página.</li>
-            </ul>
+        <ul>
+          <li><strong>&lt;main&gt;</strong>: Contenido principal.</li>
+          <li><strong>&lt;footer&gt;</strong>: Pie de página.</li>
+        </ul>
+      </section>
 
-            <h3>Algunas etiquetas HTML comunes</h3>
+      <section class="etiquetas-comunes">
+        <h3>Algunas etiquetas HTML comunes</h3>
 
-            <ul>
-                <li><strong>&lt;h1&gt; a &lt;h6&gt;</strong>: Encabezados.</li>
-                <li><strong>&lt;p&gt;</strong>: Párrafos.</li>
-                <li><strong>&lt;a&gt;</strong>: Enlaces.</li>
-                <li><strong>&lt;img&gt;</strong>: Imágenes.</li>
-                <li><strong>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</strong>: Listas.</li>
-            </ul>
+        <ul>
+          <li><strong>&lt;h1&gt; a &lt;h6&gt;</strong>: Encabezados.</li>
+          <li><strong>&lt;p&gt;</strong>: Párrafos.</li>
+          <li><strong>&lt;a&gt;</strong>: Enlaces.</li>
+          <li><strong>&lt;img&gt;</strong>: Imágenes.</li>
+          <li><strong>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</strong>: Listas.</li>
+        </ul>
+      </section>
 
-        </div>
-
+      <section class="ejemplo-formulario">
         <h3>Ejemplo de formulario HTML</h3>
 
-        <!-- TARJETA LATERAL -->
         <div class="html-tarjeta">
-            <pre><code>
+          <pre><code>
 &lt;form action="procesar.php" method="POST"&gt;
-  &lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
-  &lt;input type="text" id="nombre" name="nombre"&gt;
+&lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+&lt;input type="text" id="nombre" name="nombre"&gt;
 
-  &lt;label for="email"&gt;Correo electrónico:&lt;/label&gt;
-  &lt;input type="email" id="email" name="email"&gt;
+&lt;label for="email"&gt;Correo electrónico:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
 
-  &lt;input type="submit" value="Enviar"&gt;
+&lt;input type="submit" value="Enviar"&gt;
 &lt;/form&gt;
-            </code></pre>
-
+          </code></pre>
         </div>
+      </section>
 
-    </div>
-
-    <!-- IMAGEN DE EJEMPLO -->
-    <div class="html-ejemplo">
+      <section class="salida-navegador">
         <h3>Salida en el navegador</h3>
-        <img src="img/Captura de pantalla 2024-12-01 224234.png" alt="Ejemplo HTML">
+
+        <div class="html-ejemplo">
+          <img src="img/Captura de pantalla 2024-12-01 224234.png"
+               alt="Ejemplo visual de un formulario HTML en el navegador">
+        </div>
+      </section>
+
     </div>
 
-</article>
+  </div>
+
+</section>

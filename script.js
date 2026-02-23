@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ============================================================
     */
     const links = document.querySelectorAll(".nav-link");
-    const sections = document.querySelectorAll("main section");
+    const sections = document.querySelectorAll("main > .seccion-principal"); // Solo las secciones principales directas del main, no tocar subsecciones
 
     links.forEach(link => {
 
@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Muestra solo la sección seleccionada
             document.getElementById(contentId).style.display = "block";
 
-            // Desplaza suavemente al inicio de la página
+            // Desplaza muy suave  al inicio de la página
             window.scrollTo({
                 top: 0,
                 behavior: "smooth"

@@ -105,7 +105,7 @@ align-items: center;
 }
 
 /*estilos para mostrar las secciones*/
-main section {
+main .seccion-principal {
     display: none; /*Oculta todas las secciones por defecto*/
 }
 
@@ -190,6 +190,8 @@ main section {
     padding-left: 20px;
 }
 
+
+
 /* ===== TARJETA LATERAL ===== */
 
 .html-tarjeta {
@@ -197,7 +199,7 @@ main section {
     min-width: 280px;
     background: #0f172a;
     color: #00ffae;
-    padding: 25px;
+    padding: 20px;
     border-radius: 15px;
     box-shadow: 0 15px 30px #00000026;
     transition: 0.3s ease;
@@ -205,19 +207,6 @@ main section {
 
 .html-tarjeta:hover {
     transform: translateY(-5px);
-}
-
-
-
-/* ===== BLOQUES DE CÓDIGO ===== */
-
-html pre {
-    color: #cc1d09;
-    padding: 20px;
-    border-radius: 10px;
-    overflow-x: auto;
-    font-size: 0.9rem;
-
 }
 
 /* ===== PREVIEW ===== */
@@ -236,9 +225,19 @@ html pre {
 /* ===== RESPONSIVE ===== */
 
 @media (max-width: 768px) {
-    .html-layout {
+    .html-disposicion {
         flex-direction: column;
     }
+}
+
+.html-seccion pre {
+    background: #1e1e1e;
+    color: #f88538;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    margin: 20px 0;
 }
 
 
