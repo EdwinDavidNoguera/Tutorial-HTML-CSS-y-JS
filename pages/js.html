@@ -1,0 +1,110 @@
+<div class="page-wrapper">
+
+  <div class="page-content">
+
+    <header class="page-header">
+      <h1>
+        ¿Qué es JavaScript?
+      </h1>
+    </header>
+
+    <p>
+      JavaScript es el lenguaje que añade interactividad a las páginas web.
+      Si HTML es la estructura y CSS es el diseño, JavaScript es el cerebro que
+      hace que todo cobre vida.
+    </p>
+
+    <!-- ========================= -->
+    <!-- FUNCIONALIDADES -->
+    <!-- ========================= -->
+
+    <section class="js-funcionalidades">
+
+      <h2>¿Qué puede hacer JavaScript?</h2>
+
+      <ul class="js-caracteristicas">
+        <li>
+          <span>touch_app</span>
+          Detectar clics y eventos del usuario
+        </li>
+        <li>
+          <span>animation</span>
+          Crear animaciones dinámicas
+        </li>
+        <li>
+          <span>database</span>
+          Manipular datos
+        </li>
+        <li>
+          <span>sync</span>
+          Actualizar contenido sin recargar la página
+        </li>
+      </ul>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- EJEMPLO BÁSICO -->
+    <!-- ========================= -->
+
+    <section class="js-ejemplo-basico">
+
+      <h2>Ejemplo básico</h2>
+
+      <div class="code-block code-js">
+        <pre><code>
+document.getElementById("btn")
+  .addEventListener("click", function() {
+    alert("Hola, soy JavaScript 🚀");
+  });
+        </code></pre>
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- INTERACTIVIDAD -->
+    <!-- ========================= -->
+
+    <section class="js-interactividad">
+
+      <h2>Ejemplo de Interactividad</h2>
+
+      <div class="card">
+
+        <button class="js-boton">
+          Haz clic aquí
+        </button>
+
+        <div class="code-block code-js">
+          <pre><code>
+// Event Delegation
+document.addEventListener("click", function (e) {
+
+  if (e.target.classList.contains("js-boton")) {
+
+    const button = e.target;
+
+    const textoOriginal = "Haz clic aquí";
+    const colorOriginal = "";
+
+    button.textContent = "¡Gracias por presionarme!";
+    button.style.backgroundColor = "#f97316";
+
+    setTimeout(() => {
+      button.textContent = textoOriginal;
+      button.style.backgroundColor = colorOriginal;
+    }, 3000);
+
+  }
+});
+          </code></pre>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

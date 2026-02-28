@@ -1,0 +1,178 @@
+/* =========================
+   ESTILOS PARA PÁGINAS  INICIO
+========================= */
+.intro-text {
+  margin-top: 15px;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  color: #555;
+}
+
+/* ICONOS */
+
+.tech-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.icon-tech {
+  width: 90px;
+  height: auto;
+  transition: 0.3s ease;
+}
+
+.icon-tech:hover {
+  transform: scale(1.1);
+}
+
+.icon-small {
+  width: 30px;
+  opacity: 0.7;
+}
+
+/* ANALOGÍAS */
+
+.analogias {
+  margin-top: 30px;
+}
+
+.analogias h2 {
+  margin-bottom: 15px;
+}
+
+.analogias p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* SECCIÓN FINAL */
+
+.bienvenida-final {
+  margin-top: 40px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .icon-tech {
+    width: 60px;
+  }
+
+  .icon-small {
+    width: 20px;
+  }
+
+  .intro-text {
+    font-size: 0.95rem;
+  }
+
+  .analogias p {
+    font-size: 0.95rem;
+  }
+
+}
+/* =========================
+
+/* =========================
+   PÁGINA HTML
+========================= */
+.code-html { 
+  background: #1e1e1e;
+  color: #f97316;
+}
+#content-html .icon-title {
+  color: #f97316;
+}
+
+/* Imagen */
+
+.html-ejemplo img {
+  width: 400px;
+  max-width: 1000px;
+  border-radius: 12px;
+  margin-top: 1rem;
+  image-rendering: crisp-edges;
+  justify-content: center;
+
+}
+
+
+/* ===== CSS PAGE ===== */
+.code-css {
+  background: #0f172a;
+}
+
+#content-css .icon-title {
+  color: #0f172a;
+}
+
+.code-css pre {
+  color: #51b2b9;
+}
+
+.code-block {
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.css-boton {
+  background-color: teal;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.css-boton:hover {
+  background-color: #0f766e;
+  transform: translateY(-3px);
+}
+
+/* ===== JS PAGE ===== */
+.code-js {
+  background: #183f2a;
+  color: darkorange;
+}
+
+.js-caracteristicas {
+  list-style: none;
+  padding: 0;
+}
+
+.js-caracteristicas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.js-boton {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.js-boton:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-3px);
+}

@@ -1,0 +1,151 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================
+   WRAPPER GENERAL
+========================= */
+
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--primary);
+  color: white;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar .logo {
+  margin-bottom: 20px;
+  border-radius: 100%;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* CONTENIDO ENVOLVENTE*/
+.main-wrapper {
+  flex: 1 1 auto; /* El contenido principal solo ocupa lo necesario */
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: 40px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--primary);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    height: 100vh;
+    transition: 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .mobile-logo {
+    height: 100px;
+    border-radius: 100%;
+  }
+
+}
+
+/* SECCIONES DE CONTENIDO */
+.section {
+  display: none; /* Todas las secciones están ocultas por defecto */
+}
+
+.active-section {
+  display: block; /* Solo la sección activa se muestra */
+}
+
+/* MOBILE */
+.mobile-header {
+  display: none;
+  padding: 15px;
+  background: var(--primary);
+  justify-content: space-between;
+}
+
+#menu-toggle {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+  .layout {
+    flex-direction: column;
+  }
+
+
+  .mobile-header {
+    display: flex;
+  }
+
+   .sidebar {
+    position: fixed; /*El sidebar se posiciona de forma fija para poder deslizarlo */
+    left: -100%; /* inicia,mente esta fuera de la pantalla */
+    top: 0;
+    height: 100vh;
+    transition: 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar {
+    position: fixed; /*El sidebar se posiciona de forma fija para poder deslizarlo */
+    left: -100%; /* inicia,mente esta fuera de la pantalla */
+    top: 0;
+    height: 100vh;
+    transition: 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open { /*la clase open se agrega con JS para mostrar el sidebar  y activar la trasicion*/
+    left: 0;
+  }
+
+  .mobile-header {
+    display: flex;
+  }
+
+}

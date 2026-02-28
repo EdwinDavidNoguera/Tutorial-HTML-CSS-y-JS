@@ -1,0 +1,43 @@
+/* =========================
+   COMPONENTE NAVBAR  
+========================= */
+.nav-link {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  background: #0f766e;
+}
+
+/* =========================
+   COMPONENTE CARD
+========================= */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   COMPONENTE block de código
+========================= */
+.code-block {
+  padding: 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}

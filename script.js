@@ -1,151 +1,157 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    /*
-    ============================================================
-    FUNCIÓN: mostrarSeccion
-    ------------------------------------------------------------
-    Carga dinámicamente el contenido HTML desde un archivo externo
-    usando fetch() y lo inserta dentro del contenedor indicado.
-    ============================================================
-    */
-    function mostrarSeccion(seccionId, archivo) {
+  /*
+  ============================================================
+  FUNCIÓN: mostrarSeccion
+  ------------------------------------------------------------
+  Carga dinámicamente contenido HTML externo mediante fetch()
+  e inserta el contenido dentro del contenedor indicado.
 
-        fetch(archivo) // Solicita el archivo externo (html.html, css.html, js.html)
-            .then(response => response.text()) // Convierte la respuesta en texto HTML
-            .then(data => {
+  Luego agrega un mensaje dinámico al final de la sección.
+  ============================================================
+  */
+  function mostrarSeccion(id, archivo) {
 
-                // Inserta el contenido recibido dentro del contenedor correspondiente
-                document.getElementById(seccionId).innerHTML = data;
+    fetch(archivo)
+      .then(res => res.text())
+      .then(data => {
 
-                // Agrega un mensaje final dinámico al cargar la sección
-                agregarMensajeFinal(seccionId);
+        // Insertar contenido dinámico
+        document.getElementById(id).innerHTML = data;
 
-            })
-            .catch(error => {
-                // Manejo de errores si el archivo no se encuentra o falla la petición
-                console.error("Error cargando sección:", error);
-            });
+        // Agregar mensaje final dinámico
+        agregarMensajeFinal(id);
+
+      })
+      .catch(error => {
+        console.error("Error cargando sección:", error);
+      });
+  }
+
+
+  /*
+  ============================================================
+  CARGA INICIAL DE LAS SECCIONES
+  ------------------------------------------------------------
+  Se ejecuta al iniciar la aplicación y carga
+  todas las páginas internas.
+  ============================================================
+  */
+  mostrarSeccion("content-html", "pages/html.html");
+  mostrarSeccion("content-css", "pages/css.html");
+  mostrarSeccion("content-js", "pages/js.html");
+
+
+  /*
+  ============================================================
+  NAVEGACIÓN PRINCIPAL (SPA)
+  ------------------------------------------------------------
+  Controla qué sección se muestra al hacer clic en el menú.
+  Utiliza clases CSS para mostrar/ocultar secciones.
+  ============================================================
+  */
+  const links = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll(".section");
+
+  links.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      // Oculta todas las secciones
+      sections.forEach(s => s.classList.remove("active-section"));
+
+      // Muestra solo la sección seleccionada
+      const id = link.dataset.content;
+      document.getElementById(id).classList.add("active-section");
+
+      // Actualiza estado activo del menú
+      links.forEach(l => l.classList.remove("active"));
+      link.classList.add("active");
+
+      // Cierra sidebar en móvil
+      document.getElementById("sidebar").classList.remove("open");
+    });
+
+  });
+
+
+  /*
+  ============================================================
+  BOTÓN HAMBURGUESA (MÓVIL)
+  ------------------------------------------------------------
+  Abre y cierra el menú lateral.
+  ============================================================
+  */
+  document.getElementById("menu-toggle")
+    .addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+
+  /*
+  ============================================================
+  DELEGACIÓN DE EVENTOS - BOTÓN JS
+  ------------------------------------------------------------
+  Como el contenido se carga dinámicamente,
+  usamos delegación de eventos para detectar
+  clics en botones con clase "js-boton".
+  ============================================================
+  */
+  document.addEventListener("click", e => {
+
+    if (e.target.classList.contains("js-boton")) {
+
+      const boton = e.target;
+      const textoOriginal = "Haz clic aquí";
+
+      boton.textContent = "¡Gracias!";
+      boton.style.backgroundColor = "#5254c4";
+
+      setTimeout(() => {
+        boton.textContent = textoOriginal;
+        boton.style.backgroundColor = "";
+      }, 2000);
     }
 
-
-    /*
-    ============================================================
-    CARGA INICIAL DE CONTENIDO
-    ------------------------------------------------------------
-    Se ejecuta una vez al iniciar la página para cargar
-    automáticamente las tres secciones principales.
-    ============================================================
-    */
-    mostrarSeccion("contenedor-html", "html.html");
-    mostrarSeccion("contenedor-css", "css.html");
-    mostrarSeccion("contenedor-js", "js.html");
-
-
-    /*
-    ============================================================
-    DELEGACIÓN DE EVENTOS PARA BOTÓN JS
-    ------------------------------------------------------------
-    Como el contenido se carga dinámicamente con fetch(),
-    el botón no existe al inicio del DOM.
-
-    Por eso usamos delegación de eventos: escuchamos todos los
-    clics del documento y verificamos si el elemento clickeado
-    tiene la clase "js-button".
-    ============================================================
-    */
-    document.addEventListener("click", function (e) {
-
-       if (e.target.classList.contains("js-boton")) {
-
-        const button = e.target;
-
-        // Guardamos estado original
-        const textoOriginal = "Haz clic aquí";
-        const colorOriginal = "";
-
-        // Cambiamos el botón
-        button.textContent = "¡Gracias por presionarme!";
-        button.style.backgroundColor = "#5254c4";
-
-        // Después de 3 segundos vuelve al estado inicial
-        setTimeout(() => {
-            button.textContent = textoOriginal;
-            button.style.backgroundColor = colorOriginal;
-        }, 3000);
-    }
-    });
-    
-
-    /*
-    ============================================================
-    NAVEGACIÓN DE LA BARRA LATERAL
-    ------------------------------------------------------------
-    Controla qué sección se muestra cuando el usuario
-    hace clic en un enlace del menú lateral.
-    ============================================================
-    */
-    const links = document.querySelectorAll(".nav-link");
-    const sections = document.querySelectorAll("main > .seccion-principal"); // Solo las secciones principales directas del main, no tocar subsecciones
-
-    links.forEach(link => {
-
-        link.addEventListener("click", function (e) {
-
-            e.preventDefault(); // Evita comportamiento por defecto del enlace
-
-            const contentId = this.getAttribute("data-content");
-
-            // Oculta todas las secciones
-            sections.forEach(section => {
-                section.style.display = "none";
-            });
-
-            // Muestra solo la sección seleccionada
-            document.getElementById(contentId).style.display = "block";
-
-            // Desplaza muy suave  al inicio de la página
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-            // Actualiza clase activa del menú
-            links.forEach(l => l.classList.remove("active"));
-            this.classList.add("active");
-
-        });
-    });
+  });
 
 });
 
-// =============================================================
-// Mensaje final dinámico para cualquier sección
-// =============================================================
+
+/*
+============================================================
+FUNCIÓN GLOBAL: agregarMensajeFinal
+------------------------------------------------------------
+Agrega un mensaje dinámico al final de cualquier sección
+cargada mediante fetch().
+============================================================
+*/
 function agregarMensajeFinal(seccionId) {
 
-    const contenedor = document.getElementById(seccionId);
+  const contenedor = document.getElementById(seccionId);
 
-    if (!contenedor) return;
+  if (!contenedor) return;
 
-    // Evita duplicados
-    if (contenedor.querySelector(".mensaje-final")) return;
+  // Evita duplicados
+  if (contenedor.querySelector(".mensaje-final")) return;
 
-    // Extrae el nombre de la sección (html, css, js)
-    const nombreSeccion = seccionId.replace("contenedor-", "").toUpperCase();
+  // Extrae nombre limpio (html, css, js)
+  const nombre = seccionId.replace("content-", "").toUpperCase();
 
-    const mensaje = document.createElement("p");
-    mensaje.classList.add("mensaje-final");
-    mensaje.textContent = `✨ Gracias por visitar la sección ${nombreSeccion}. ¡Sigue explorando! 🚀`;
+  const mensaje = document.createElement("p");
+  mensaje.classList.add("mensaje-final");
+  mensaje.textContent = `✨ Gracias por visitar la sección ${nombre}. ¡Sigue explorando! 🚀`;
 
-    mensaje.style.marginTop = "40px";
-    mensaje.style.fontWeight = "bold";
-    mensaje.style.opacity = "0";
-    mensaje.style.transition = "opacity 0.6s ease";
+  // Estilos dinámicos
+  mensaje.style.marginTop = "40px";
+  mensaje.style.fontWeight = "600";
+  mensaje.style.opacity = "0";
+  mensaje.style.transition = "opacity 0.6s ease";
 
-    contenedor.appendChild(mensaje);
+  contenedor.appendChild(mensaje);
 
-    // Animación suave
-    setTimeout(() => {
-        mensaje.style.opacity = "1";
-    }, 100);
+  // Animación suave
+  setTimeout(() => {
+    mensaje.style.opacity = "1";
+  }, 100);
 }
