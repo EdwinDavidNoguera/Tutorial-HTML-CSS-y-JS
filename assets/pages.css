@@ -161,7 +161,7 @@
 }
 
 .js-boton {
-  background-color: #2563eb;
+  background-color: #eb6e25;
   color: white;
   padding: 12px 25px;
   border: none;
@@ -173,6 +173,6 @@
 }
 
 .js-boton:hover {
-  background-color: #1d4ed8;
+  background-color: #d88d1d;
   transform: translateY(-3px);
 }

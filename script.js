@@ -70,6 +70,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Cierra sidebar en móvil
       document.getElementById("sidebar").classList.remove("open");
+
+      //subir el scroll al inicio de la sección
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
     });
 
   });
